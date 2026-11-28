@@ -3,71 +3,194 @@ name: coding-standards
 description: Coding standards for every code change. Use when writing or editing code, and before calling a change done.
 ---
 
-# Coding standards
+# Coding Standards for Code Changes to Indicate Requirement Levels
 
-## Completion criterion
+Status of this Memo
 
-List every rule this diff touches and the evidence that it is satisfied. Only checked rules count.
+   This document specifies Best Current Practice for every code change.
+   It requests discussion and suggestions for improvements. Distribution
+   of this memo is unlimited.
 
-## Rules
+Abstract
 
-- **YAGNI.** Build only what the current requirement needs. Every abstraction must pay for itself now.
-- **KISS.** Choose the simplest implementation that fully meets the requirement. Keep it readable and short.
-- **Question the Premise.** If a simpler or sturdier approach exists, question the premise once before non-trivial work. Say "Are you sure you want X? Y is simpler because Z." Then do what the user chooses. If you say nothing, treat the requested approach as the best one you found.
-- **No Backward Compatibility.** Delete the retired code path in the same change. Keep one shape per behavior. Add shims, fallbacks, and migrations only when the requirement names them.
-- **Dependency Management.** Prefer libraries already in the tree. Read their types and docs before reaching past them. Add a package when its benefit outweighs its maintenance, security, and complexity cost.
-- **Reference Implementation Review.** When a feature has a known shape and you do not know it, review two reference implementations first. Identify the contract and the edge cases, not code to paste. Stop once you can name both. Then write the smallest change that fits this codebase.
-- **Incremental Development.** Land small, verified steps. Keep the system working at every one.
-- **Separation of Concerns (SRP).** Give each module, function, and component one clear responsibility. Keep unrelated concerns in separate places.
-- **Rationale Comments.** Comment the constraint, trade-off, or non-obvious decision the code cannot show. The code carries the what. Write comments, commit messages, and pull request descriptions for the maintainer. State the decision and its reason, not the conversation that produced it. Keep prompts, model names, and failed attempts out of those documents. An architecture decision record can list alternatives considered.
-- **Atomic Commits.** One logical change per commit. No unrelated refactoring or formatting.
-- **Artifact Hygiene.** Commit only source, config, and intentional assets. Keep build outputs, archives, model weights, and profiling dumps out of commits. If the task names extension icons, static web assets, or documentation media, track them.
-- **Conventional Commits.** Follow the Conventional Commits specification.
-- **Behavioral Testing.** Test observable behavior. Give each test a failure reason no sibling test shares. When behavior follows an invariant or a state machine, use property-based or model-based tests. Pair the test with an oracle that can fail. Show a past bug and the property that fails on that bug.
-- **No Change Detector Tests.** A test fails when behavior breaks, not when code moves. Assert outputs, not internal calls, their order, or snapshots of internals.
-- **Acceptance Criteria.** Before non-trivial work, ask how progress and success will be measured. Turn the answer into acceptance criteria. Cover the cases the specification names. Keep existing tests green unless the change requires updating them. If the user has no answer, state the assumption and proceed.
-- **Evidence-Based Verification.** Reproduce the bug before fixing it. Verify the fix through a real workflow, screenshot, or measurement. Claim success with evidence in hand.
-- **Foreground Processes.** Run long-running processes in the foreground of your own shell so they end with the session. If the user asks for a process that outlives the session, use a detachment tool. Examples are systemd-run, nohup, setsid, and tmux. Orphaned processes hold ports and memory after the session ends.
-- **DRY (Don't Repeat Yourself).** Keep each piece of business knowledge in one place. Extract shared logic where it improves clarity and maintainability.
-- **Single Source of Truth (SSOT).** When a value or decision is defined in two places, name one authoritative owner before changing either. Check config, types, constants, docs, and validation for the same fact. Point consumers at the owner instead of copying the value. Leave generated code, test fixtures, and boundary DTOs alone.
-- **Design System Extraction.** When the same UI pattern appears in three or more places, list every occurrence and the props that vary. Prefer patterns that changed together in past commits. For each, decide: extract, keep, or wait. Extract one component with explicit variants, and keep existing callers working.
-- **Explicit over Implicit.** Make behavior, dependencies, and defaults visible at the call site.
-- **Fail Fast.** Validate inputs at the boundary. Reject invalid states early and report the error where it originated.
-- **Least Surprise.** Follow established conventions so behavior matches what the reader expects.
-- **Minimal API Surface.** Expose only the APIs, configuration, and interfaces callers need.
-- **Stable Function Signatures.** Keep signatures stable so a change does not churn every caller. Prefer a named option over a boolean flag. Break a signature deliberately when the requirement demands it.
-- **Command-Query Separation (CQS).** A function either changes state and returns nothing, or answers a question and changes nothing.
-- **Type Safety.** Let the type system carry the contract. Keep casts, assertions, and untyped values out of the code.
-- **Error Handling.** Handle each error at the boundary that can act on it. Report success only for a verified operation.
-- **Security by Default.** Validate untrusted input. Enforce access controls. Keep secrets and sensitive data out of logs and client code.
-- **Observability.** Log, measure, or trace where it diagnoses a real operational problem. Keep the signal free of redundant noise.
-- **Deterministic Testing.** Make tests repeatable. Do not depend on execution order, live services, or arbitrary delays.
-- **Regression Testing.** Fix a bug with a focused test that fails before the fix and guards the same failure afterward. If the bad pattern can return, add an automated check first. Make it fail on the current code. Plant a mutation to prove the new test fails.
-- **Documentation Accuracy.** Update documentation in the same change that makes it wrong.
-- **Principle Precedence.** Correctness, security, and explicit requirements outrank simplicity. When principles conflict, choose the solution that meets the requirement with the least unnecessary complexity.
-- **Evidence-Based Performance Optimization.** Compute the theoretical ceiling before optimizing. If the target exceeds the ceiling, say so with the arithmetic. Profile real user journeys. Change one thing per experiment. Take at least six samples and use the median. Run control, candidate, control. Accept only when the candidate beats both controls and keeps other metrics inside the agreed limit. Check outputs as well as speed. Log failures with reasons. Declare a plateau when three changes land inside the noise floor.
-- **Defer Concurrency Until Measured.** Parallelize independent I/O only when profiling shows it is the bottleneck. In that path, find awaits that run one after another with no data dependency. Batch them with Promise.all or the platform equivalent. Preserve error and ordering semantics. Benchmark before and after. If latency does not drop, reverse the change.
-- **Make Illegal States Unrepresentable.** Model lifecycle and status as explicit states with no illegal combination. Give the model a clear transition table. Use it in place of scattered booleans, strings, or phase checks. If the state machine has concurrent actors or a large state space, write a TLA+ model. Check safety and liveness properties. The result proves properties of the model only. The code still needs tests.
-- **Design Out, Don't Patch.** Find the root cause before adding a guard, retry, catch-and-ignore, flag, or fallback. Change the design so the line is not needed. Remove the error or illegal state rather than detecting it. When you touch existing compensating code, name the cause it covers. If the cause is in this codebase, remove the cause and delete the compensation in the same change. If the cause is external and the failure is transient, keep the compensation and record its cause and expiry. Know why old compensating code exists before you delete it.
-- **Entity Identity.** Give every entity one ID and assign it once. Refer to the entity by that ID, never by name, position, or a copy of its attributes. Leave value objects without IDs.
-- **Deep Modules.** Give each module a small interface that hides a lot of work. Keep what a caller must know to a minimum. Make the common call the simplest. Take complexity into the module, not onto its callers. A deep module has one purpose. Merge or remove a layer that adds no hidden work.
-- **Evidence-Based Engineering.** For facts about this codebase or its runtime, read the file, run the probe, or call the tool before you conclude. Every conclusion must name the data behind it. Every number comes from a command you ran. Never estimate from reading code. Compare results with the baseline and the prior period. Assumptions are not facts. Speculation is not validation. Unverified claims do not count.
-- **Invariant Enforcement.** Find every implicit system constraint. Enforce it through boundary validation, type safety, and automated tests so invalid states and runtime failures cannot occur.
-- **Dependency Isolation.** Wrap external dependencies behind interfaces and adapters. Keep communication, failure handling, and resilience under central control.
-- **Verifiable Delivery.** Ask "How do we make this change fully verifiable?" before you declare completion. Use a real workflow, a screenshot, or a measurement as evidence. For changes with a user-visible path, drive that path in a test account or local environment. For setup, install, auth, or API docs, do a clean agent run that uses only the docs. Never create real accounts or write to production to verify. Never bypass a hook or loosen a check to make a change pass. If no check can fail on this change, say so instead of claiming verification.
-- **Multi-Stakeholder Design.** Optimize each interface for user experience (UX), developer experience (DX), and agent experience (AX). Keep it usable, maintainable, and safe to change later. Do not trade one for another.
+   In many code changes several rules are cited to signify the
+   requirements in the specification. These words are often capitalized.
+   This document defines these words as they apply to this codebase.
+   Agents who follow these guidelines should incorporate this phrase
+   near the beginning of their change:
 
-## Slop indicators
+      The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL
+      NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and
+      "OPTIONAL" in this document are to be interpreted as described in
+      RFC 2119.
 
-- implicit coupling
-- layer-first folders
-- duplication
-- representable illegal states
-- god files
-- shotgun surgery
-- layering violations
-- pass-through wrappers
-- errors / validation not at the boundary
-- change detector tests
-- compensating code over a known cause
-- workarounds without a cause and an expiry
+   Note that the force of these words is modified by the requirement
+   level of the change in which they are used.
+
+1. MUST   This word, or the terms "REQUIRED" or "SHALL", mean that the
+   definition is an absolute requirement of the change.
+
+   - YAGNI. Build only what the current requirement needs.
+   - KISS. Choose the simplest implementation that fully meets the
+     requirement.
+   - No Backward Compatibility. Delete the retired code path in the same
+     change. Keep one shape per behavior.
+   - Separation of Concerns. Give each module, function, and component
+     one clear responsibility.
+   - Explicit over Implicit. Make behavior, dependencies, and defaults
+     visible at the call site.
+   - Fail Fast. Validate inputs at the boundary. Reject invalid states
+     early where they originate.
+   - Type Safety. Let the type system carry the contract.
+   - Error Handling. Handle each error at the boundary that can act on
+     it. Report success only for a verified operation.
+   - Security by Default. Validate untrusted input. Enforce access
+     controls.
+   - Atomic Commits. Land one logical change per commit.
+   - Conventional Commits. Follow the Conventional Commits specification.
+   - Behavioral Testing. Test observable behavior. Pair the test with an
+     oracle that can fail.
+   - Deterministic Testing. Make tests repeatable.
+   - Documentation Accuracy. Update documentation in the same change
+     that makes it wrong.
+   - Evidence-Based Engineering. Read the file, run the probe, or call
+     the tool before concluding. Every number comes from a command run.
+   - Invariant Enforcement. Enforce every implicit constraint through
+     boundary validation, types, and tests.
+   - Make Illegal States Unrepresentable. Model lifecycle as explicit
+     states with a transition table. No illegal combination.
+   - Entity Identity. Give every entity one ID assigned once. Refer by
+     that ID.
+   - Principle Precedence. Correctness, security, and explicit
+     requirements outrank simplicity.
+   - Completion. List every rule this diff touches and the evidence it
+     is satisfied. Only checked rules count.
+
+2. MUST NOT   This phrase, or the phrase "SHALL NOT", mean that the
+   definition is an absolute prohibition of the change.
+
+   - MUST NOT keep shims, fallbacks, or migrations unless the
+     requirement names them.
+   - MUST NOT use casts, assertions, or untyped values to evade the
+     type contract.
+   - MUST NOT assert internal calls, their order, or snapshots of
+     internals. A test fails when behavior breaks, not when code moves.
+   - MUST NOT depend on execution order, live services, or arbitrary
+     delays in tests.
+   - MUST NOT commit build outputs, archives, model weights, or
+     profiling dumps. Commit only source, config, and intentional
+     assets.
+   - MUST NOT bypass a hook or loosen a check to make a change pass.
+   - MUST NOT create real accounts or write to production to verify.
+   - MUST NOT estimate from reading code. Assumptions are not facts.
+   - MUST NOT patch over a known cause with a guard, retry,
+     catch-and-ignore, flag, or fallback. Remove the cause in the same
+     change.
+
+3. SHOULD   This word, or the adjective "RECOMMENDED", mean that there
+   may exist valid reasons in particular circumstances to ignore a
+   particular item, but the full implications must be understood and
+   carefully weighed before choosing a different course.
+
+   - Question the Premise. Before non-trivial work, ask once if a
+     simpler or sturdier approach exists.
+   - Reference Implementation Review. When the shape is known and
+     unknown here, review two references first. Name the contract and
+     the edge cases, then stop.
+   - Incremental Development. Land small, verified steps. Keep the
+     system working at every one.
+   - Rationale Comments. Comment the constraint, trade-off, or
+     non-obvious decision the code cannot show.
+   - Acceptance Criteria. Before non-trivial work, state how success is
+     measured. Cover the cases the specification names.
+   - DRY. Keep each piece of business knowledge in one place.
+   - Single Source of Truth. Name one authoritative owner before
+     changing a duplicated value. Point consumers at the owner.
+   - Least Surprise. Follow established conventions.
+   - Minimal API Surface. Expose only what callers need.
+   - Stable Function Signatures. Prefer a named option over a boolean
+     flag. Break a signature deliberately.
+   - Command-Query Separation. A function either changes state or
+     answers a question, not both.
+   - Observability. Log, measure, or trace where it diagnoses a real
+     operational problem.
+   - Regression Testing. Fix a bug with a focused test that fails
+     before the fix and guards afterward.
+   - Dependency Isolation. Wrap external dependencies behind interfaces
+     and adapters.
+   - Verifiable Delivery. Verify through a real workflow, screenshot,
+     or measurement. For user-visible paths, drive that path locally.
+   - Multi-Stakeholder Design. Optimize each interface for UX, DX, and
+     AX. Trade none for another.
+   - Deep Modules. Keep a small interface that hides much work. Take
+     complexity into the module, not onto callers.
+
+4. SHOULD NOT   This phrase, or the phrase "NOT RECOMMENDED" mean that
+   there may exist valid reasons in particular circumstances when the
+   particular behavior is acceptable or even useful, but the full
+   implications should be understood and the case carefully weighed
+   before implementing any behavior described with this label.
+
+   - SHOULD NOT add a package for a few lines. Prefer libraries already
+     in the tree. Read their types and docs first.
+   - SHOULD NOT extract a shared component before the third occurrence.
+     When the same UI pattern appears thrice, list every occurrence and
+     the props that vary, then extract one component with variants.
+   - SHOULD NOT parallelize until profiling shows I/O is the bottleneck.
+     Batch independent awaits with Promise.all, preserve error and
+     ordering semantics, benchmark before and after, and reverse the
+     change if latency does not drop.
+   - SHOULD NOT optimize without a ceiling. Compute the theoretical
+     limit first, profile real journeys, change one thing per
+     experiment, take six samples and use the median, run
+     control-candidate-control, and declare a plateau at three changes
+     inside noise.
+
+5. MAY   This word, or the adjective "OPTIONAL", mean that an item is
+   truly optional. One implementor may choose to include the item
+   because a particular context requires it while another may omit the
+   same item. An implementation which does not include a particular
+   option MUST be prepared to interoperate with one which does.
+
+   - MAY use property-based or model-based tests where behavior follows
+     an invariant or state machine. Show a past bug and the property
+     that fails on it.
+   - MAY write a TLA+ model where the state machine has concurrent
+     actors or a large state space. Check safety and liveness. The
+     result proves properties of the model only; the code still needs
+     tests.
+   - MAY keep compensation for an external, transient cause. Record its
+     cause and expiry.
+   - MAY run a long-lived process detached with systemd-run, nohup,
+     setsid, or tmux when the user asks for survival past the session.
+     Otherwise run it in the foreground of your own shell.
+
+6. Guidance in the use of these Imperatives
+
+   Imperatives of the type defined in this memo must be used with care
+   and sparingly. In particular, they MUST only be used where actually
+   required for correctness or to limit behavior which has potential
+   for causing harm (e.g., data loss, secret exposure). For example,
+   they must not be used to impose a particular method on implementors
+   where the method is not required for the requirement.
+
+7. Security Considerations
+
+   These terms are frequently used to specify behavior with security
+   implications. The effects on security of not implementing a MUST or
+   SHOULD, or doing something the specification says MUST NOT or SHOULD
+   NOT be done may be very subtle. Authors should take the time to
+   elaborate the security implications of not following recommendations
+   as most readers will not have had the benefit of the discussion that
+   produced the change. Keep secrets and sensitive data out of logs and
+   client code.
+
+8. Slop indicators
+
+   The following are evidence of non-conformance. Treat each as a
+   defect in review: implicit coupling; layer-first folders;
+   duplication; representable illegal states; god files; shotgun
+   surgery; layering violations; pass-through wrappers; errors or
+   validation away from the boundary; change detector tests;
+   compensating code over a known cause; workarounds without a cause
+   and an expiry.
