@@ -1,5 +1,5 @@
 ---
-name: setup
+name: setup-maharshi-workflow
 description: Set up a new project from scratch. Use when starting work in a fresh repository, or when the user asks to install skills, ast-grep, or Twig.
 ---
 
