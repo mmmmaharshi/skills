@@ -40,6 +40,7 @@ List every rule this diff touches and the evidence that it is satisfied. Only ch
 - **Command-Query Separation (CQS).** A function either changes state and returns nothing, or answers a question and changes nothing.
 - **Type Safety.** Let the type system carry the contract. Keep casts, assertions, and untyped values out of the code.
 - **Error Handling.** Handle each error at the boundary that can act on it. Report success only for a verified operation.
+- **Idempotency.** Give every operation with side effects an idempotency key. Repeat deliveries return the original result instead of repeating the effect. Claim each key atomically so two arrivals cannot both win.
 - **Security by Default.** Validate untrusted input. Enforce access controls. Keep secrets and sensitive data out of logs and client code.
 - **Observability.** Log, measure, or trace where it diagnoses a real operational problem. Keep the signal free of redundant noise.
 - **Deterministic Testing.** Make tests repeatable. Do not depend on execution order, live services, or arbitrary delays.
