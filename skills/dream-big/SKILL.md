@@ -7,6 +7,10 @@ description: Define a falsifiable end-state and work back to a 10x path with pro
 
 This skill turns a vague ask into one path with proof. A bold claim without proof does not count. It starts from raw evidence and ends with proof or true ceiling.
 
+## Input
+
+If the call carries a task, run Steps on it. If the call is bare, scan the project for gaps first. List up to 5 gaps ranked by user harm. Ask the user to pick one. Then run Steps on the pick.
+
 ## Steps
 
 - **End-state.** Define the end-state as a falsifiable target. Work back from it. Break each assumption to first principles.
