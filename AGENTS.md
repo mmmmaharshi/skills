@@ -8,6 +8,8 @@ Follow [coding-standards](https://github.com/mmmmaharshi/skills) on every code c
 
 Before adding a rule, ask whether it belongs in the coding standards at all. A rule must change behavior on real work. Then check whether an existing rule already covers it. If one does, merge the new value into that rule instead of adding another. Add a new rule only when it covers a case the existing rules miss and changes what the agent does.
 
+Use the writing-scaffold MCP for prose, docs, and skill wording. Do not use it for code.
+
 Follow `unslop` when writing or editing a rule. Use the writing-for-agents reference at https://raw.githubusercontent.com/mattpocock/skills/refs/heads/main/skills/productivity/writing-for-agents/SKILL.md for rule structure and wording. When a canonical engineering term names the idea, use the term instead of explaining it in plain words.
 
 Apply the `i-have-adhd` and `simple-english` skills to every reply to the user.
