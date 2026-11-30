@@ -11,7 +11,7 @@ The key words "MUST", "MUST NOT", and "CAN" in this document state absolute requ
 
 ## Input
 
-If the call carries a task, run Steps on it. If the call is bare, scan the project for gaps first. List up to 5 gaps ranked by user harm. Ask the user to pick one. Then run Steps on the pick.
+If the call carries a task, run Steps on it. If the call is bare, send isolated subagents to scan the project for gaps. Give each subagent one surface: code, tests, history, or live behavior. Collect up to 5 gaps ranked by user harm. Ask the user to pick one. Then run Steps on the pick.
 
 ## Steps
 
