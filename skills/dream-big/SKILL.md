@@ -14,4 +14,4 @@ This skill turns vague ambition into one verified path. It starts from raw evide
 - **Escalate.** State the tame result first. Pick one lever: 10x leap, halve bulk, sweep each case, or prove each invariant. Ban vague words like world-class. Do not add scope.
 - **Invariant.** Lock the hard invariant. Keep current behavior, budget, and latency ceiling intact. Kill any path that breaks the invariant.
 - **Attack.** Run isolated subagents with no shared context. Give each subagent one path to steelman and kill. Cite the kill evidence, not a gesture.
-- **Decide.** Map the Pareto frontier. Drop dominated paths in public. Recommend one path with trade-offs and build steps. Show baseline by run, delta by run, pass line, and fail line. If the frontier is out of reach, prove the true ceiling with a blocking test.
+- **Decide.** Map the Pareto frontier. Drop dominated paths in public. Recommend one path with trade-offs and build steps. Show baseline by run, delta by run, pass line, and fail line. If you merge paths, prove the merge by run against each parent. If the frontier is out of reach, prove the true ceiling with a blocking test.
