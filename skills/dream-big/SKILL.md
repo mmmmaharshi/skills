@@ -1,9 +1,9 @@
 ---
-name: bigger-dream
+name: dream-big
 description: Define a falsifiable end-state and work back to a 10x path with proof. Use when user asks for breakthrough, 10x, frontier, or bigger dream work.
 ---
 
-# Bigger Dream
+# Dream Big
 
 This skill turns vague ambition into one verified path. It starts from raw evidence and ends with proof or true ceiling.
 
