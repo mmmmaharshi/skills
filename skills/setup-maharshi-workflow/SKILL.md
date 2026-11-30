@@ -1,6 +1,7 @@
 ---
 name: setup-maharshi-workflow
-description: Set up a new project from scratch. Use when starting work in a fresh repository, or when the user asks to install skills, ast-grep, or Twig.
+description: "Set up a new project from scratch: install skills, run domain modeling, set up ast-grep and Twig."
+disable-model-invocation: true
 ---
 
 # Setup
@@ -9,7 +10,7 @@ Run these steps from the project root. The project must have a Git repository.
 
 ## 1. Install the Matt Pocock skills
 
-This step is required for every project. Complete it before the other steps.
+This step is required for every project.
 
 1. `npx skills@latest add mattpocock/skills --skill '*' --agent universal -y`
 2. Run `/setup-matt-pocock-skills` in the agent session.
@@ -28,8 +29,8 @@ Run the `@domain-modeling` skill from the Matt Pocock skills and follow it befor
 
 ## 4. Install Twig
 
-1. Read https://twig.leostera.dev/llms.txt. Review the instructions before you run them.
-2. Check `git twig --version`, `git twig skill`, and `git twig new -h`. Version 0.5.0 or newer is required.
+1. Read https://twig.leostera.dev/llms.txt.
+2. Check `git twig --version`, `git twig skill`, and `git twig new -h`. Version 0.6.0 or newer is required.
 3. If the check fails, install with `cargo install git-twig --locked` or the Homebrew tap in the source.
 4. Run `git twig skill` and follow the bundled instructions when you need an isolated worktree.
 
@@ -39,8 +40,8 @@ Add this line to `AGENTS.md`: Follow [coding-standards](https://github.com/mmmma
 
 ## Verification
 
-- The agent lists both installed skills.
-- `git twig --version` reports 0.5.0 or newer.
+- The agent lists all installed skills.
+- `git twig --version` reports 0.6.0 or newer.
 - `AGENTS.md` contains the ast-grep prompt and the coding standards line.
 
 ## Setup status
@@ -52,6 +53,6 @@ Change Pending to Done after each check passes.
 | Matt Pocock skills | Pending | Skill appears in the available skills list. |
 | Domain modeling | Pending | The domain model is recorded per the skill. |
 | ast-grep skill | Pending | Skill appears in the available skills list. |
-| Twig | Pending | `git twig --version` reports 0.5.0 or newer. |
+| Twig | Pending | `git twig --version` reports 0.6.0 or newer. |
 | ast-grep prompt in `AGENTS.md` | Pending | The line is present. |
 | Coding standards line in `AGENTS.md` | Pending | The line is present. |
