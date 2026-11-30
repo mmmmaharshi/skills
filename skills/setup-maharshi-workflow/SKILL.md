@@ -11,7 +11,7 @@ Run these steps from the project root. The project must have a Git repository.
 
 This step is required for every project. Complete it before the other steps.
 
-1. `bunx skills@latest add mattpocock/skills --skill '*' --agent universal -y`
+1. `npx skills@latest add mattpocock/skills --skill '*' --agent universal -y`
 2. Run `/setup-matt-pocock-skills` in the agent session.
 3. Confirm the skill appears in the available skills list.
 
@@ -22,7 +22,7 @@ Run the `@domain-modeling` skill from the Matt Pocock skills and follow it befor
 ## 3. Install the ast-grep skill
 
 1. Read https://ast-grep.github.io/advanced/prompting.md
-2. `bunx skills@latest add ast-grep/agent-skill --skill '*' --agent universal -y`
+2. `npx skills@latest add ast-grep/agent-skill --skill '*' --agent universal -y`
 3. Add this line to `AGENTS.md`: For any code search that needs syntax or structure, use ast-grep. Use text search only when the user asks for it.
 4. Confirm the skill appears in the available skills list.
 
@@ -35,7 +35,7 @@ Run the `@domain-modeling` skill from the Matt Pocock skills and follow it befor
 
 ## 5. Add the coding standards rule
 
-Add this line to `AGENTS.md`: Follow [coding-standards](https://github.com/mmmmaharshi/skills) on every code change. Install it with `bunx skills@latest add mmmmaharshi/skills --skill coding-standards --agent universal -y`.
+Add this line to `AGENTS.md`: Follow [coding-standards](https://github.com/mmmmaharshi/skills) on every code change. Install it with `npx skills@latest add mmmmaharshi/skills --skill coding-standards --agent universal -y`.
 
 ## Verification
 
