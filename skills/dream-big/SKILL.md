@@ -9,7 +9,7 @@ This skill turns a vague ask into one path with proof. It starts from raw eviden
 
 ## Input
 
-If the call carries a task, run Steps on it. If the call is bare, send isolated subagents to scan the project for gaps. Give each subagent one surface: code, tests, history, or live behavior. One pass per surface. Collect up to 5 gaps ranked by user harm, then stop. Ask the user to pick one. Then run Steps on the pick.
+If the call carries a task, run Steps on it. Create a new worktree for proof and testing. Never test in the working tree. If the call is bare, send isolated subagents to scan the project for gaps. Give each subagent one surface: code, tests, history, or live behavior. One pass per surface. Collect up to 5 gaps ranked by user harm, then stop. Ask the user to pick one. Then run Steps on the pick.
 
 ## Steps
 
