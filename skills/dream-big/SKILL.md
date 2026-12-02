@@ -1,6 +1,6 @@
 ---
 name: dream-big
-description: Define a falsifiable end-state and work back to a 10x path with proof. Use when user asks for breakthrough, 10x, bigger dream work, or unreasonably ambitious results.
+description: Define a falsifiable end-state and work back to a 10x path with proof. Use when user asks for breakthrough, 10x, bigger dream work, or unreasonably ambitious results. Not for trivial edits or one-shot fixes.
 ---
 
 # Dream big
