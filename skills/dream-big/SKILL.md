@@ -5,7 +5,7 @@ description: Define a falsifiable end-state and work back to a 10x path with pro
 
 # Dream big
 
-This skill turns a vague ask into one path with proof. It starts from raw evidence and ends with proof or true ceiling.
+This skill turns a vague ask into one path with proof. To get something you never had, do something you never did. It starts from raw evidence and ends with proof or true ceiling.
 
 ## Input
 
