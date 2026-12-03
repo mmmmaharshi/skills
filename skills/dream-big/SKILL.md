@@ -1,21 +1,21 @@
 ---
 name: dream-big
-description: Define a falsifiable end-state and work back to a 10x path with proof. Use when the user asks for breakthrough, 10x, bigger dream work, or unreasonably ambitious results. Not for trivial edits or one-shot fixes.
+description: Define a falsifiable end-state and build one non-obvious breakthrough with proof. Use when user wants breakthrough, 10x, or ideas that surprise top experts. Not for small edits.
 ---
 
 # Dream big
 
-This skill turns a vague ask into one path with proof. To get something you never had, do something you never did. It starts from raw evidence and ends with proof or the true ceiling.
+This skill turns a vague ask into one non-obvious breakthrough with proof. It means an expert cannot reach it from SOTA in one step. A bold claim without proof fails.
 
 ## Input
 
-If the call carries a task, run Steps on it. Create a new worktree for proof and testing. Never test in the working tree. If the call is bare, send isolated subagents to scan the project for gaps. Give each subagent one surface: code, tests, history, or live behavior. One pass per surface. Collect up to 5 gaps ranked by user harm, then stop. Ask the user to pick one. Then run Steps on the pick.
+If the call carries a task, run Steps on it. Create a new worktree for proof. Never test in the working tree. If the call is bare, scan code, tests, history, and live behavior. Collect up to 5 gaps ranked by harm. Ask the user to pick one. Then run Steps on the pick.
 
 ## Steps
 
-- **End-state.** Define the end-state as a falsifiable target. State the goal beyond the goal, with its own pass line. Work back from it. List each assumption. Break each down to first principles.
-- **Ground.** State the decision this work serves. Check base rates. Inspect code, logs, and history first. Learn the domain's precise terms for the properties at stake. State the theoretical ceiling for the target metric. Start from raw sources and SOTA baselines. Search the web for current SOTA. If no SOTA exists, search adjacent works. If none apply, say so and proceed with the theoretical ceiling plus the local baseline. Cite URL, date, and number for each material claim. Reproduce the local baseline by run. Name each source and where it lives. If you lack data, say so. Do not invent sources or tools.
-- **Escalate.** State the control first, as the baseline to beat, not as a build phase. Pick one lever: 10x leap, halve bulk, sweep each case, or prove each invariant. Ban vague words in claims, like world-class. A claim without a number or a universal claim fails this step. Build the end-state directly. Do not water it down to a v1. Do not add scope.
-- **Invariant.** Lock the hard invariant. Test whether the invariant is real. Separate physics and budget from habit. Keep current behavior, budget, and latency ceiling intact. Timebox each run. Prune any path that breaks the invariant.
-- **Attack.** Run isolated subagents with no shared context. Give each subagent one path from a different angle, including one lateral move. Name the top 3 implicit invariants that nothing enforces. Cite the falsifier, not a gesture.
-- **Decide.** Map the Pareto frontier. Drop dominated paths in public. Name the revival condition for each. Take Pareto improvements first. Recommend exactly one path with trade-offs and build steps. Show baseline by run, delta by run, pass line, and fail line. State the direction: lower or higher wins. Keep the run log as the proof. Prefer the project's own bench harness. Then make one sequential pass to merge survivors. Resolve contradictions. Do not average them. If you merge paths, prove the merge by run against each parent. If the frontier is out of reach, prove the true ceiling with a blocking test.
+- **End-state.** Define the end-state as a test target. State the goal beyond the goal, with pass line. Work back from it. List each belief. Break each down to first principles.
+- **Ground.** State the choice this work serves. Check base rates. Inspect code, logs, and history first. Search the web for current SOTA. Cite URL, date, and number for each key claim. Reproduce local baseline by run. Name each source and where it lives. If you lack data, say so.
+- **Escalate.** State tame result first. Pick one lever: 10x leap, halve bulk, sweep each case, or prove each invariant. Ban vague words like world-class. A claim without a number or a universal claim fails. Add one ceiling stretch: ask what posthuman scale does, then pull back to fit budget. Build the end-state direct. Do not water it down. Do not add scope.
+- **Invariant.** Lock hard limits. Keep behavior, budget, and latency intact. Timebox each run. Kill any path that breaks limits.
+- **Attack.** Run 3 split paths with no shared context. Path 1: reverse one core belief. Path 2: import one idea from a far field and rebuild from physics. Path 3: use random entry for a lateral move. Score each path for count, variety, novelty, and detail. Cite the killer test, not a gesture.
+- **Decide.** Map best trade-offs. Drop weak paths in the open. Name revival cause for each. Recommend just one path with trade-offs and build steps. Show baseline by run, change by run, pass line, and fail line. State direction: lower or higher wins. Keep run log as proof. If no path breaks a hidden belief, prove true ceiling with a block test.
