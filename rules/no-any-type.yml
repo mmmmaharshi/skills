@@ -1,0 +1,6 @@
+id: no-any-type
+language: ts
+severity: error
+message: "No 'any'. Use unknown + narrow, or a precise type."
+rule:
+  pattern: any

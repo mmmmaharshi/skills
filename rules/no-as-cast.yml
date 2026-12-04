@@ -1,0 +1,6 @@
+id: no-as-cast
+language: ts
+severity: error
+message: "No 'as' casts. Validate at the boundary instead."
+rule:
+  pattern: $X as $T
