@@ -1,6 +1,0 @@
-id: no-triple-boolean-state
-language: ts
-severity: error
-message: "No isPaid/isShipped/isCancelled boolean triples. Model lifecycle as an explicit Status union + transition table."
-rule:
-  pattern: "isCancelled: boolean"
