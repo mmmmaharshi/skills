@@ -1,7 +1,8 @@
 ---
 name: setup-maharshi-workflow
 description: "Set up a new project from scratch: install skills, run domain modeling, set up ast-grep and Twig."
-disable-model-invocation: true
+metadata:
+  disable-model-invocation: "true"
 ---
 
 # Setup
