@@ -1,6 +1,6 @@
 ---
 name: pareto-perf-audit
-description: Recurring performance-audit workflow. Use when asked to analyze all algorithmically heavy code paths, determine big-O complexity for every resource class (compute, memory, I/O, ...), take the top 5 offenders with work type/inputs/outputs/constraints/invariants (save rest for later), conduct fresh online SOTA research, propose Pareto-optimal adoption, and use subagents to divide and conquer; then on "implement all in parallel" build everything in parallel with a measured visual results showdown. Triggers: "analyze all algorithmically heavy code paths", "big-O complexity", "top 5 offenders", "Pareto optimal", "SOTA approaches", "implement all in parallel", "visual results showdown".
+description: 'Recurring performance-audit workflow. Use when asked to analyze all algorithmically heavy code paths, determine big-O complexity for every resource class (compute, memory, I/O), take the top 5 offenders with work type/inputs/outputs/constraints/invariants, conduct fresh online SOTA research, propose Pareto-optimal adoption, and use subagents to divide and conquer; then on implement-all-in-parallel build everything in parallel with a measured visual results showdown. Triggers on heavy code paths, big-O complexity, top 5 offenders, Pareto optimal, SOTA approaches.'
 ---
 
 # Pareto performance audit
