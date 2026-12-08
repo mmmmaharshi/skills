@@ -11,7 +11,7 @@ List every rule this diff touches and the evidence that it is satisfied. Only ch
 
 ## Rules
 
-- **YAGNI.** Build only what the current requirement needs. Every abstraction must pay for itself now.
+- **YAGNI.** Build only what the current requirement needs. Every abstraction must pay for itself now. When you touch an existing abstraction, require proof that it pays. Count branches and lines. If no requirement, interface, or hidden work justifies the count, remove the abstraction.
 - **KISS.** Choose the simplest implementation that fully meets the requirement. Keep it readable and short.
 - **Question the Premise.** If a simpler or sturdier approach exists, question the premise once before non-trivial work. Say "Are you sure you want X? Y is simpler because Z." Then do what the user chooses. If you say nothing, treat the requested approach as the best one you found.
 - **No Backward Compatibility.** Delete the retired code path in the same change. Keep one shape per behavior. Add shims, fallbacks, and migrations only when the requirement names them. Before you delete an item as dead, list the real entry points. Delete only items with no live path from a real entry point. List each item that looks dead but must stay, with the reason for each.
