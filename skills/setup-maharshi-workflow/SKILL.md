@@ -7,13 +7,13 @@ metadata:
 
 # Setup
 
-Run from the project root. The project needs a Git repository. Install into the project only: never pass `-g`, and each skill must land in `.agents/skills/`. If there is no repository, ask before you run `git init`.
+Run from the project root. The project needs a Git repository. If there is none, ask before you run `git init`. Install into the project only: never pass `-g`, and each skill must land in `.agents/skills/`.
 
 Read `CLAUDE.md` and `AGENTS.md` first. Keep existing lines. If neither exists, ask which to create. Show the lines, then write after the user agrees.
 
 ## 1. Install the Matt Pocock skills
 
-Required for every project.
+Do this step for every project.
 
 1. `npx skills@latest add mattpocock/skills --skill '*' --agent universal -y`
 2. Run `/setup-matt-pocock-skills`.
