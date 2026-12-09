@@ -7,25 +7,25 @@ metadata:
 
 # Setup
 
-Run these steps from the project root. The project must have a Git repository. Install every skill into the project only. Do not pass `-g`. Each install must land in `.agents/skills/`. If the project has no Git repository, ask the user. Run `git init` only after the user agrees.
+Run from the project root. The project needs a Git repository. Install into the project only: never pass `-g`, and each skill must land in `.agents/skills/`. If there is no repository, ask before you run `git init`.
 
-Read `CLAUDE.md` and `AGENTS.md` at the repo root before you write. If a required line is already there, leave it. If neither file exists, ask the user which to create. Show the lines you will add, then write only after the user agrees.
+Read `CLAUDE.md` and `AGENTS.md` first. Keep existing lines. If neither exists, ask which to create. Show the lines, then write after the user agrees.
 
 ## 1. Install the Matt Pocock skills
 
-This step is required for every project.
+Required for every project.
 
 1. `npx skills@latest add mattpocock/skills --skill '*' --agent universal -y`
-2. Run `/setup-matt-pocock-skills` in the agent session.
+2. Run `/setup-matt-pocock-skills`.
 3. Confirm the skill appears in the available skills list.
 
 ## 2. Run the domain-modeling skill
 
-Run the `@domain-modeling` skill from the Matt Pocock skills and follow it before continuing.
+Run `@domain-modeling` and follow it before Step 3.
 
 ## 3. Install the ast-grep skill
 
-1. Read https://ast-grep.github.io/advanced/prompting.md
+1. Read https://ast-grep.github.io/advanced/prompting.md.
 2. `npx skills@latest add ast-grep/agent-skill --skill '*' --agent universal -y`
 3. Add this line to `AGENTS.md`: For any code search that needs syntax or structure, use ast-grep. Use text search only when the user asks for it.
 4. Confirm the skill appears in the available skills list.
@@ -33,9 +33,9 @@ Run the `@domain-modeling` skill from the Matt Pocock skills and follow it befor
 ## 4. Install Twig
 
 1. Read https://twig.leostera.dev/llms.txt.
-2. Check `git twig --version`, `git twig skill`, and `git twig new -h`. Version 0.6.0 or newer is required.
-3. If the check fails, install with `cargo install git-twig --locked` or the Homebrew tap in the source.
-4. Run `git twig skill` and follow the bundled instructions when you need an isolated worktree.
+2. Require 0.6.0 or newer: `git twig --version`, `git twig skill`, `git twig new -h`.
+3. If a check fails, install with `cargo install git-twig --locked` or the Homebrew tap in the source.
+4. Run `git twig skill` when you need an isolated worktree.
 
 ## 5. Install coding standards
 
@@ -45,19 +45,19 @@ Run the `@domain-modeling` skill from the Matt Pocock skills and follow it befor
 
 ## Verification
 
-- `npx skills@latest list` lists all installed skills from the project.
-- `git twig --version` reports 0.6.0 or newer.
-- `AGENTS.md` contains the ast-grep prompt and the coding standards line.
+1. `npx skills@latest list` lists every installed skill.
+2. `git twig --version` reports 0.6.0 or newer.
+3. `AGENTS.md` contains the ast-grep prompt and the coding standards line.
 
 ## Setup status
 
-Change Pending to Done after each check passes.
+Set Done when the check passes.
 
 | Component | Status | Verification |
 | --- | --- | --- |
-| Matt Pocock skills | Pending | Skill appears in the available skills list. |
-| Domain modeling | Pending | The domain model is recorded per the skill. |
-| ast-grep skill | Pending | Skill appears in the available skills list. |
+| Matt Pocock skills | Pending | The skill is in the available skills list. |
+| Domain modeling | Pending | The domain model follows the skill. |
+| ast-grep skill | Pending | The skill is in the available skills list. |
 | Twig | Pending | `git twig --version` reports 0.6.0 or newer. |
 | ast-grep prompt in `AGENTS.md` | Pending | The line is present. |
 | Coding standards line in `AGENTS.md` | Pending | The line is present. |
