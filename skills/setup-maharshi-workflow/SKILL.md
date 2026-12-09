@@ -9,6 +9,8 @@ metadata:
 
 Run these steps from the project root. The project must have a Git repository. Install every skill into the project only. Do not pass `-g`. Each install must land in `.agents/skills/`. If the project has no Git repository, ask the user. Run `git init` only after the user agrees.
 
+Read `CLAUDE.md` and `AGENTS.md` at the repo root before you write. If a required line is already there, leave it. If neither file exists, ask the user which to create. Show the lines you will add, then write only after the user agrees.
+
 ## 1. Install the Matt Pocock skills
 
 This step is required for every project.
