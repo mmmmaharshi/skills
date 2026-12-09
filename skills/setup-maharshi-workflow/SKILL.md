@@ -35,9 +35,11 @@ Run the `@domain-modeling` skill from the Matt Pocock skills and follow it befor
 3. If the check fails, install with `cargo install git-twig --locked` or the Homebrew tap in the source.
 4. Run `git twig skill` and follow the bundled instructions when you need an isolated worktree.
 
-## 5. Add the coding standards rule
+## 5. Install coding standards
 
-Add this line to `AGENTS.md`: Follow [coding-standards](skills/coding-standards/SKILL.md) on every code change.
+1. `npx skills@latest add mmmmaharshi/skills --skill coding-standards --agent universal -y`
+2. Confirm the skill appears in the available skills list.
+3. Put this line at the top of `AGENTS.md`: Follow coding-standards on every code change.
 
 ## Verification
 
