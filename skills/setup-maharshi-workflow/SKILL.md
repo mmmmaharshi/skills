@@ -7,7 +7,7 @@ metadata:
 
 # Setup
 
-Run these steps from the project root. The project must have a Git repository. Install every skill into the project only. Do not pass `-g`. Each install must land in `.agents/skills/`.
+Run these steps from the project root. The project must have a Git repository. Install every skill into the project only. Do not pass `-g`. Each install must land in `.agents/skills/`. If the project has no Git repository, ask the user. Run `git init` only after the user agrees.
 
 ## 1. Install the Matt Pocock skills
 
