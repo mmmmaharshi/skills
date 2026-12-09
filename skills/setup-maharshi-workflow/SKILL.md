@@ -50,9 +50,14 @@ Run `@domain-modeling` and follow it before Step 3.
 3. Confirm both skills appear in the available skills list.
 4. Put this line at the top of `AGENTS.md`: Apply the `i-have-adhd` and `simple-english` skills to every reply.
 
+## 7. Install cyclomatic complexity
+
+1. `npx skills@latest add https://github.com/saurabhkumar8112/cyclomatic-complexity-skill --skill cyclomatic-complexity --agent universal -y`
+2. Confirm the skill appears in the available skills list.
+
 ## Verification
 
-1. `npx skills@latest list` lists every installed skill.
+1. `npx skills@latest list` lists every installed skill, including cyclomatic-complexity.
 2. `git twig --version` reports 0.6.0 or newer.
 3. `AGENTS.md` contains the ast-grep prompt, the coding standards line, and the reply skill line.
 
@@ -70,3 +75,4 @@ Set Done when the check passes.
 | Coding standards line in `AGENTS.md` | Pending | The line is present. |
 | i-have-adhd and simple-english skills | Pending | Both skills are in the available skills list. |
 | Reply skill line in `AGENTS.md` | Pending | The line is present. |
+| cyclomatic-complexity skill | Pending | The skill is in the available skills list. |
