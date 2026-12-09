@@ -43,17 +43,18 @@ Run `@domain-modeling` and follow it before Step 3.
 2. Confirm the skill appears in the available skills list.
 3. Put this line at the top of `AGENTS.md`: Follow [coding-standards](.agents/skills/coding-standards/SKILL.md) on every code change.
 
-## 6. Install i-have-adhd
+## 6. Install reply skills
 
 1. `npx skills@latest add https://github.com/ayghri/i-have-adhd --skill i-have-adhd --agent universal -y`
-2. Confirm the skill appears in the available skills list.
-3. Put this line at the top of `AGENTS.md`: Apply the `i-have-adhd` skill to every reply.
+2. `npx skills@latest add https://github.com/aminblg/simpleenglish --skill simple-english --agent universal -y`
+3. Confirm both skills appear in the available skills list.
+4. Put this line at the top of `AGENTS.md`: Apply the `i-have-adhd` and `simple-english` skills to every reply.
 
 ## Verification
 
 1. `npx skills@latest list` lists every installed skill.
 2. `git twig --version` reports 0.6.0 or newer.
-3. `AGENTS.md` contains the ast-grep prompt, the coding standards line, and the i-have-adhd line.
+3. `AGENTS.md` contains the ast-grep prompt, the coding standards line, and the reply skill line.
 
 ## Setup status
 
@@ -67,5 +68,5 @@ Set Done when the check passes.
 | Twig | Pending | `git twig --version` reports 0.6.0 or newer. |
 | ast-grep prompt in `AGENTS.md` | Pending | The line is present. |
 | Coding standards line in `AGENTS.md` | Pending | The line is present. |
-| i-have-adhd skill | Pending | The skill is in the available skills list. |
-| i-have-adhd line in `AGENTS.md` | Pending | The line is present. |
+| i-have-adhd and simple-english skills | Pending | Both skills are in the available skills list. |
+| Reply skill line in `AGENTS.md` | Pending | The line is present. |
