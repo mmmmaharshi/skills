@@ -6,7 +6,7 @@ Agent skills: coding standards, breakthrough planning, and performance audits.
 
 ## Skills
 
-- [coding-standards](skills/coding-standards/SKILL.md): standard coding principles for better code organization and desloping.
+- [coding-standards](skills/coding-standards/SKILL.md): standard coding principles for better code organization and desloping the codebase.
 - [dream-big](skills/dream-big/SKILL.md): push the current project to an ambitious end state.
 - [pareto-perf-audit](skills/pareto-perf-audit/SKILL.md): find load-bearing code and replace it with faster solutions.
 - [setup-maharshi-workflow](skills/setup-maharshi-workflow/SKILL.md): my own project setup workflow.
