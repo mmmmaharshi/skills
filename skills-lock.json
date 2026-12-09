@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "dream-big": {
+      "source": "mmmmaharshi/skills",
+      "commit": "341837c4f8d7599cac535888c4e07df778d34d7e",
+      "sourceType": "github",
+      "skillPath": "skills/dream-big/SKILL.md",
+      "computedHash": "065d4c7cd4b7ecb0870012b402e371f918d13b1cf12b69759bc3e415cdebce34"
+    }
+  }
+}
