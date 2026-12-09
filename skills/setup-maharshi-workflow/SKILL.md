@@ -37,7 +37,7 @@ Run the `@domain-modeling` skill from the Matt Pocock skills and follow it befor
 
 ## 5. Add the coding standards rule
 
-Add this line to `AGENTS.md`: Follow [coding-standards](https://github.com/mmmmaharshi/skills) on every code change. Install it with `npx skills@latest add mmmmaharshi/skills --skill coding-standards --agent universal -y`.
+Add this line to `AGENTS.md`: Follow [coding-standards](skills/coding-standards/SKILL.md) on every code change.
 
 ## Verification
 
