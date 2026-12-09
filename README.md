@@ -14,7 +14,7 @@ Agent skills: coding standards, breakthrough planning, and performance audits.
 ## Install
 
 ```sh
-npx skills@latest add mmmmaharshi/skills --skill '*' --agent universal -y
+npx skills@latest add mmmmaharshi/skills --skill coding-standards dream-big pareto-perf-audit --agent universal -y
 ```
 
-Pass `--skill <name>` to install one skill. Skills install into the project at `.agents/skills/`.
+Pass `--skill <name>` to install one skill. Skills install into the project at `.agents/skills/`. Add `setup-maharshi-workflow` for my full project setup.
