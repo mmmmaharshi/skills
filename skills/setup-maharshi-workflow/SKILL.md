@@ -37,17 +37,14 @@ Run `@domain-modeling` and follow it before Step 3.
 3. If a check fails, install with `cargo install git-twig --locked` or the Homebrew tap in the source.
 4. Run `git twig skill` when you need an isolated worktree.
 
-## 5. Install coding standards
+## 5. Install coding standards and i-have-adhd
 
 1. `npx skills@latest add mmmmaharshi/skills --skill coding-standards --agent universal -y`
-2. Confirm the skill appears in the available skills list.
-3. Put this line at the top of `AGENTS.md`: Follow [coding-standards](.agents/skills/coding-standards/SKILL.md) on every code change.
-
-## 6. Install i-have-adhd
-
-1. `npx skills@latest add https://github.com/ayghri/i-have-adhd --skill i-have-adhd --agent universal -y`
-2. Confirm the skill appears in the available skills list.
-3. Put this line at the top of `AGENTS.md`: Apply the `i-have-adhd` skill to every reply.
+2. `npx skills@latest add https://github.com/ayghri/i-have-adhd --skill i-have-adhd --agent universal -y`
+3. Confirm both skills appear in the available skills list.
+4. Put these lines at the top of `AGENTS.md`:
+   - Follow [coding-standards](.agents/skills/coding-standards/SKILL.md) on every code change.
+   - Apply the `i-have-adhd` skill to every reply.
 
 ## Verification
 
