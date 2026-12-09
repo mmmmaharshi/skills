@@ -7,7 +7,7 @@ metadata:
 
 # Setup
 
-Run these steps from the project root. The project must have a Git repository.
+Run these steps from the project root. The project must have a Git repository. Install every skill into the project only. Do not pass `-g`. Each install must land in `.agents/skills/`.
 
 ## 1. Install the Matt Pocock skills
 
@@ -39,11 +39,11 @@ Run the `@domain-modeling` skill from the Matt Pocock skills and follow it befor
 
 1. `npx skills@latest add mmmmaharshi/skills --skill coding-standards --agent universal -y`
 2. Confirm the skill appears in the available skills list.
-3. Put this line at the top of `AGENTS.md`: Follow [coding-standards](skills/coding-standards/SKILL.md) on every code change.
+3. Put this line at the top of `AGENTS.md`: Follow [coding-standards](.agents/skills/coding-standards/SKILL.md) on every code change.
 
 ## Verification
 
-- The agent lists all installed skills.
+- `npx skills@latest list` lists all installed skills from the project.
 - `git twig --version` reports 0.6.0 or newer.
 - `AGENTS.md` contains the ast-grep prompt and the coding standards line.
 
