@@ -10,7 +10,7 @@ Before adding a rule, ask whether it belongs in the coding standards at all. A r
 
 Use the writing-scaffold MCP for prose, docs, and skill wording. Do not use it for code.
 
-In skills, remove waffle. Be direct and concise. Keep a natural flow of language.
+Remove waffle in any text in this repo. Be direct and concise. Keep a natural flow of language.
 
 Follow `unslop` when writing or editing a rule. Use the writing-for-agents reference at https://raw.githubusercontent.com/mattpocock/skills/refs/heads/main/skills/productivity/writing-for-agents/SKILL.md for rule structure and wording. When a canonical engineering term names the idea, use the term instead of explaining it in plain words.
 
