@@ -8,7 +8,7 @@ Follow `skills/coding-standards/SKILL.md` on every code change.
 
 Before adding a rule, ask whether it belongs in the coding standards at all. A rule must change behavior on real work. Then check whether an existing rule already covers it. If one does, merge the new value into that rule instead of adding another. Add a new rule only when it covers a case the existing rules miss and changes what the agent does.
 
-Use the writing-scaffold MCP for prose, docs, and skill wording. Do not use it for code.
+Write prose, docs, and skill wording directly. Do not use the writing-scaffold MCP.
 
 Remove waffle in any text in this repo. Be direct and concise. Keep a natural flow of language.
 
