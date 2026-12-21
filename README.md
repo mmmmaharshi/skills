@@ -9,6 +9,7 @@ Agent skills: coding standards, ambitious end states, performance audits, and pr
 - [coding-standards](skills/coding-standards/SKILL.md): coding principles that organize the codebase and deslope it.
 - [dream-big](skills/dream-big/SKILL.md): push the current project to an ambitious end state.
 - [pareto-perf-audit](skills/pareto-perf-audit/SKILL.md): find load-bearing code and make it faster.
+- [flexible-core](skills/flexible-core/SKILL.md): refactor a core engine around the variation points of its existing features.
 - [setup-maharshi-workflow](skills/setup-maharshi-workflow/SKILL.md): my own project setup workflow.
 
 ## Install
