@@ -28,7 +28,7 @@ On "implement all":
 1. Run one implementer per unit. Give each file or region one owner.
 2. Write the failing test first, then make it pass. Keep seam contracts. Keep diffs minimal.
 3. Verify: lint, strict typecheck, full tests, build, project gates.
-4. Review twice in parallel: once against coding standards, once against the spec. Aggregate, fix, then verify again.
+4. Run a bounded review loop in parallel: one read-only reviewer against coding standards, one against the spec. Give each the base SHA, intent, out-of-scope, and checks already run. Require severity `blocker`, `should`, or `nit` per finding. Verify each finding against the code before editing; fix accepted findings, decline the rest with evidence. Allow 3 rounds (5 for security, auth, data loss, or concurrency); stop early when only nits remain. The round cap is not approval. If review fixes grow the diff meaningfully, stop and ask. Then verify again.
 5. Commit atomic conventional commits. Do not push without explicit consent.
 
 ## Visual results showdown
