@@ -1,6 +1,6 @@
 ---
 name: coding-standards
-description: Coding standards for every code change. Use when writing or editing code, and before calling a change done.
+description: Apply coding standards to every code change. Use when writing or editing code, or before calling a change done.
 ---
 
 # Coding standards

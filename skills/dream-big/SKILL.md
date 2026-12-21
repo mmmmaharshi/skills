@@ -1,6 +1,6 @@
 ---
 name: dream-big
-description: Search for a non-obvious breakthrough and prove it. Preregister a falsifiable claim, backcast from the end-state, ground with reference class forecasting, run a quality-diversity search over isolated branches, prune with successive halving, and report only what the Pareto frontier, a lower bound, or a preregistered test supports. Use for 10x or breakthrough asks. Not for small edits.
+description: Search for a non-obvious breakthrough and prove it. Use when the user asks for a breakthrough, a 10x result, or ideas that surprise experts. Not for small edits.
 ---
 
 # Dream big

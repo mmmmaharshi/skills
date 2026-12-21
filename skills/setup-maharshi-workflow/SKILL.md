@@ -1,6 +1,6 @@
 ---
 name: setup-maharshi-workflow
-description: "Set up a new project from scratch: install skills, run domain modeling, set up ast-grep and Twig."
+description: Set up a new project from scratch. Trigger this if the user says '/setup-maharshi-workflow'.
 metadata:
   disable-model-invocation: "true"
 ---

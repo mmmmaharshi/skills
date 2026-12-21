@@ -1,6 +1,6 @@
 ---
 name: bump-deps
-description: Keep a repository's dependencies and toolchain pins up to date. Use when upgrading packages in any ecosystem, a package manager's version, a language runtime pin, or pinned CI actions.
+description: Update dependencies and toolchain pins. Use when the user asks to upgrade packages, a package manager, a language runtime, or pinned CI actions.
 ---
 
 # Upgrading dependencies and toolchain pins

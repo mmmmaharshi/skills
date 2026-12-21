@@ -1,6 +1,6 @@
 ---
 name: pareto-perf-audit
-description: 'Performance audit of algorithmically heavy code paths. Maps big-O per resource class, ranks the top 5, researches current SOTA, and proposes a Pareto-optimal plan. Runs parallel subagents, then builds and measures a before/after showdown. Use for heavy paths, big-O, top offenders, Pareto, SOTA.'
+description: Audit heavy code paths and build a measured Pareto-optimal performance plan. Use when the user asks for a performance audit, big-O analysis, SOTA research, or the worst performance offenders.
 ---
 
 # Pareto performance audit

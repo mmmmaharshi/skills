@@ -1,6 +1,6 @@
 ---
 name: flexible-core
-description: "Run commonality and variability analysis over every existing feature, design variation points, and write a self-contained HTML design report. Stop at an explicit approval gate, then implement in a fresh worktree. Use only when the user calls /flexible-core."
+description: Design a flexible core from an engine's existing features. Trigger this if the user says '/flexible-core'.
 metadata:
   disable-model-invocation: "true"
   opencode/autoinvoke: "false"
