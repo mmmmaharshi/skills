@@ -50,5 +50,6 @@ Rows are features. Columns are the steps they share and what differs between the
 
 ## Guardrails
 
+- Prove every claim empirically: run the check, measure the result, and cite the command and output. A design argument or the word of the agent is not proof.
 - Support only the axes found in existing features. Add a new axis only for an agreed next feature.
 - If the flexible core grows longer or harder to read than the code it replaces, stop and report it.
