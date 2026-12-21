@@ -20,12 +20,12 @@ npx skills@latest add mmmmaharshi/skills --skill bump-deps coding-standards drea
 
 | Skill | Say | What it does |
 |---|---|---|
-| `bump-deps` | "upgrade deps" | Updates packages, package managers, runtime pins, and pinned CI actions. Runs the repo's checks. |
-| `coding-standards` | (automatic) | Keeps every change small, tested, safe, and done. |
-| `dream-big` | "dream big" | Turns a vague ask into one non-obvious breakthrough with proof. |
-| `pareto-perf-audit` | "performance audit" | Finds heavy code paths, researches SOTA, and runs a measured before/after showdown. |
-| `refactor-to-plugin-platform-architecture` | `/refactor-to-plugin-platform-architecture` | Finds every feature, writes an HTML design report, waits for approval, then builds the plugin platform in a new worktree. |
-| `setup-maharshi-workflow` | `/setup-maharshi-workflow` | Sets up a new project with skills, domain modeling, ast-grep, Twig, and conventions. |
+| `bump-deps` | "upgrade deps" | Keeps dependencies and toolchain pins current without breaking the repo. |
+| `coding-standards` | (automatic) | Keeps code changes small, tested, and done instead of bloated. |
+| `dream-big` | "dream big" | Pushes a vague idea to a non-obvious breakthrough, then proves it. |
+| `pareto-perf-audit` | "performance audit" | Finds the few heavy paths that dominate runtime and proves each speedup with measurements. |
+| `refactor-to-plugin-platform-architecture` | `/refactor-to-plugin-platform-architecture` | Turns a tangle of features into a core engine plus plugins, so new features are small local changes. |
+| `setup-maharshi-workflow` | `/setup-maharshi-workflow` | Starts new projects with my full workflow already wired in. |
 
 ## Requirements
 
