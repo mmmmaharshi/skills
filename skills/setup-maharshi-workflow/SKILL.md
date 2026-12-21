@@ -9,18 +9,15 @@ metadata:
 
 Run from the project root. The project needs a Git repository. If there is none, ask before you run `git init`. Install into the project only: never pass `-g`, and each skill must land in `.agents/skills/`.
 
-Read `CLAUDE.md` and `AGENTS.md` first. Keep existing lines. If neither exists, ask which to create. Show the proposed edits, then write after the user agrees.
+Read `CLAUDE.md` and `AGENTS.md` first. If neither exists, ask which to create. Apply `Editing AGENTS.md` to every edit.
 
 ## Editing `AGENTS.md`
 
-When a step says update `AGENTS.md`, edit the file the project already uses:
-
-- Match its style: headings, voice, bullets, wording, and length. Do not paste our wording verbatim.
-- Search for an existing instruction on the same topic first. If one exists, update it in place. Do not add a duplicate.
-- Add a new instruction only when nothing covers that behavior. Place it with related rules, not always at the top.
-- Leave unrelated lines untouched.
-- If `AGENTS.md` and `CLAUDE.md` both exist, check which is canonical (for example a symlink or import) and update that one.
-- Show the proposed change and wait for the user to agree before writing.
+- Match the file's existing style: headings, voice, bullets, wording, length. Do not paste our sample text.
+- Search for the topic first. Update an existing rule in place; add one only when nothing covers it, beside related rules.
+- Leave unrelated lines alone.
+- If `CLAUDE.md` and `AGENTS.md` both exist, update the canonical file (follow symlinks or imports).
+- Show the proposed edits and wait for agreement.
 
 ## 1. Install the Matt Pocock skills
 
@@ -83,9 +80,9 @@ Set Done when the check passes.
 | Domain modeling | Pending | The domain model follows the skill. |
 | ast-grep skill | Pending | The skill is in the available skills list. |
 | Twig | Pending | `git twig --version` reports 0.6.0 or newer. |
-| ast-grep prompt in `AGENTS.md` | Pending | The rule is present once in the repo's style. |
-| Coding standards line in `AGENTS.md` | Pending | The rule is present once in the repo's style. |
+| ast-grep rule in `AGENTS.md` | Pending | The rule is stated once in the repo's style. |
+| Coding-standards rule in `AGENTS.md` | Pending | The rule is stated once in the repo's style. |
 | i-have-adhd and simple-english skills | Pending | Both skills are in the available skills list. |
-| Reply skill line in `AGENTS.md` | Pending | The rule is present once in the repo's style. |
+| Reply-skills rule in `AGENTS.md` | Pending | The rule is stated once in the repo's style. |
 | cyclomatic-complexity skill | Pending | The skill is in the available skills list. |
-| cyclomatic-complexity line in `AGENTS.md` | Pending | The rule is present once in the repo's style. |
+| cyclomatic-complexity rule in `AGENTS.md` | Pending | The rule is stated once in the repo's style. |
