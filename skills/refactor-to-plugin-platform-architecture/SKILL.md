@@ -1,6 +1,6 @@
 ---
-name: flexible-core
-description: Design a plugin platform architecture from an engine's existing features. Trigger this if the user says '/flexible-core'.
+name: refactor-to-plugin-platform-architecture
+description: Design a plugin platform architecture from an engine's existing features. Trigger this if the user says '/refactor-to-plugin-platform-architecture'.
 metadata:
   disable-model-invocation: "true"
   opencode/autoinvoke: "false"
@@ -8,7 +8,7 @@ metadata:
 
 # Flexible core
 
-Run only when the user calls `/flexible-core`. Design a plugin platform architecture from every shipped feature: apply commonality and variability analysis, define a stable core, plugin contracts, and extension points at seams, and publish the design as a self-contained HTML report. Do not edit code before explicit approval. After approval, implement in a fresh worktree and prove the result empirically.
+Run only when the user calls `/refactor-to-plugin-platform-architecture`. Design a plugin platform architecture from every shipped feature: apply commonality and variability analysis, define a stable core, plugin contracts, and extension points at seams, and publish the design as a self-contained HTML report. Do not edit code before explicit approval. After approval, implement in a fresh worktree and prove the result empirically.
 
 ## 1. Inventory every existing feature (read-only)
 
