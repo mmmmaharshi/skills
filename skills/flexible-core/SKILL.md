@@ -1,6 +1,6 @@
 ---
 name: flexible-core
-description: "Run commonality and variability analysis over every existing feature, model its variation points and binding times, then apply preparatory refactoring in behavior-preserving slices until features extend the core through seams. Measure change amplification and guard it with an architecture fitness function. Use only when the user calls /flexible-core."
+description: "Run commonality and variability analysis over every existing feature, design variation points, and write a self-contained HTML design report. Stop at an explicit approval gate, then implement in a fresh worktree. Use only when the user calls /flexible-core."
 metadata:
   disable-model-invocation: "true"
   opencode/autoinvoke: "false"
@@ -8,9 +8,9 @@ metadata:
 
 # Flexible core
 
-Run only when the user calls `/flexible-core`. Apply commonality and variability analysis to every shipped feature, model the variation points, and refactor until each feature extends the core through a seam. Keep existing behavior unchanged and measure the result.
+Run only when the user calls `/flexible-core`. Apply commonality and variability analysis to every shipped feature, design variation points at seams, and publish the design as a self-contained HTML report. Do not edit code before explicit approval. After approval, implement in a fresh worktree and prove the result empirically.
 
-## 1. Inventory every existing feature
+## 1. Inventory every existing feature (read-only)
 
 - List each feature with its entry point, files, and observable behavior. Cite `file:line`.
 - Count only shipped behavior. No imagined features.
@@ -21,37 +21,61 @@ Run only when the user calls `/flexible-core`. Apply commonality and variability
 Rows are features. Columns are shared steps and varying steps: input, policy, format, storage, limits, output.
 
 - Mark each column: core, enumerated, data parameter, or open-ended.
-- Mark features mandatory, optional, or alternative, and record requires and excludes constraints.
+- Mark features mandatory, optional, or alternative; record requires and excludes constraints.
 - A column with one value is core, not a variation.
 - Record the binding time of each variation point.
-- Show the feature model and variation matrix as evidence.
+- Show the feature model and variation matrix in the report as evidence.
 
-## 3. Place variation points at seams
+## 3. Design variation points at seams
 
 - The core owns the shared flow and invariants.
 - Each varying column with two or more real values gets one variation point at a seam. Pick the smallest mechanism: parameter, lookup table, strategy or adapter, then registry.
 - Prefer data over subclasses. Keep one way to add a variant.
-- Get the user's agreement before a large rewrite.
+- For every decision, record the question, options, criteria, and the winning option (design rationale).
 
-## 4. Refactor in preparatory slices
+## 4. Write the HTML design report
 
+Write one self-contained HTML file with inline CSS and JS. No external assets. Escape source text. Mask secrets. Put the decision summary first; keep detail scannable.
+
+The report includes:
+
+- Decision box: problem, recommended design, expected change amplification before and after, risks, open questions, base commit SHA.
+- Feature inventory and feature model with variation matrix.
+- Current and proposed engine diagrams using C4 levels.
+- Variation points: seam, variants, binding time, chosen mechanism.
+- Alternatives considered and design rationale.
+- Risks, sensitivity points, and trade-off points.
+- Characterization test plan per entry point.
+- Migration slices: preparatory refactor, feature move, old-path deletion, rollback.
+- Commands and numbers behind claims; file:line references.
+
+## 5. Stop at the approval gate
+
+- Give the report path and ask one question: approve this design and start implementation in a new worktree?
+- Make no code edits, commits, or worktree changes before explicit approval.
+- If the user requests changes, update the report and ask again.
+- Record approval: who, when, scope, base SHA, report path. Mark the ADR accepted.
+- If the base branch moved before approval, refresh stale parts and re-confirm.
+
+## 6. Implement in a fresh worktree (after approval only)
+
+- Fetch and create a new worktree and branch from the approved commit. Never modify the user's checkout or dirty files.
 - Add characterization tests or golden master cases for each feature entry point first. Mask nondeterminism.
-- Keep two hats: the behavior-preserving preparatory refactor is one commit, the feature change is another.
-- Move one feature at a time through a seam. Use branch by abstraction, or strangler fig where a routing boundary exists. Delete the old path.
-- Use parallel change for a public API transition.
+- Keep two hats: behavior-preserving preparatory refactor in one commit, feature change in another.
+- Move one feature at a time through a seam. Use branch by abstraction, or strangler fig where a routing boundary exists. Use parallel change for a public API transition. Delete the old path.
 - Commit atomic steps and run checks after each.
+- If the code disproves the report, stop and re-report instead of improvising.
 
-## 5. Prove the flexibility empirically
+## 7. Prove the flexibility empirically
 
-- Report change amplification before and after: files, functions, and branches needed for a same-shaped feature. Cite the commands and numbers.
+- Measure change amplification before and after: files, functions, and branches needed for a same-shaped feature. Cite commands and outputs.
 - Add one temporary feature through the variation point without editing the core. Run its check. Remove it.
 - When practical, keep that check as an architecture fitness function.
-- Stop when every feature runs through the core, its constraints hold, and a new same-shaped feature is one local edit.
+- Stop when every feature runs through the core, constraints hold, and a new same-shaped feature is one local edit.
 
 ## Guardrails
 
 - Prove every claim empirically: run the check, cite the command and output. A design argument is not proof.
-- Delegate appropriate work to subagents: read-only inventories per subsystem, disjoint file changes, independent verification. Keep one owner per shared file.
-- Support only axes found in existing features.
-- Do not force unlike features into one core.
+- Delegate appropriate work to subagents when supported: read-only inventories per subsystem, report evidence gathering, independent verification. Keep one owner per shared file and for the report.
+- Support only axes found in existing features. Do not force unlike features into one core.
 - If the core grows longer or harder to read than the code it replaces, stop and report it.
