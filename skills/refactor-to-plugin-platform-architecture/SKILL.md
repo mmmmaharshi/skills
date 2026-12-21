@@ -36,19 +36,26 @@ Rows are features. Columns are shared steps and varying steps: input, policy, fo
 
 ## 4. Write the HTML design report
 
-Write one self-contained HTML file with inline CSS and JS. No external assets. Escape source text. Mask secrets. Put the decision summary first; keep detail scannable.
+Write a single HTML file to the OS temp directory: `<tmpdir>/plugin-platform-report-<timestamp>.html`, resolving `$TMPDIR`, `/tmp`, or `%TEMP%`. Nothing lands in the repo. Open it for the user (`xdg-open`, `open`, or `start`) and tell them the absolute path.
+
+Tailwind and Mermaid load from CDNs. Mermaid handles graph-shaped visuals (feature dependencies, call flow, plugin registry edges); hand-built divs and inline SVG handle before/after visuals, cross-sections, and collapse diagrams. Every variation point gets a before/after visualisation. Escape source text. Mask secrets.
 
 The report includes:
 
-- Decision box: problem, recommended design, expected change amplification before and after, risks, open questions, base commit SHA.
+- Header: repo name, date, base commit SHA, compact legend. No intro paragraph.
+- Decision block: problem, recommended design, expected change amplification before and after, risks, open questions.
 - Feature inventory and feature model with variation matrix.
-- Current and proposed engine diagrams using C4 levels.
-- Plugin platform: core responsibilities, plugin contract, extension points, registry, lifecycle, binding time.
-- Alternatives considered and design rationale.
+- Plugin platform map: C4 context, container, and component diagrams; core responsibilities; plugin contract; extension points; registry; lifecycle; binding time.
+- Variation-point cards: files, problem, solution, wins, strength badge (`Strong`, `Worth exploring`, `Speculative`), mechanism badge, before/after diagram, ADR conflict callout when relevant.
+- Alternatives and design rationale (question, options, criteria, winner).
 - Risks, sensitivity points, and trade-off points.
 - Characterization test plan per entry point.
 - Migration slices: preparatory refactor, feature move, old-path deletion, rollback.
 - Commands and numbers behind claims; file:line references.
+
+Keep prose sparse. Use our vocabulary exactly and do not drift into generic "component" or "service" for the architecture. If a diagram needs a paragraph to explain it, redraw it.
+
+See [HTML-REPORT.md](HTML-REPORT.md) for the scaffold, diagram patterns, and style guidance.
 
 ## 5. Stop at the approval gate
 
