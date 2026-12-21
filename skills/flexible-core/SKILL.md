@@ -1,6 +1,6 @@
 ---
 name: flexible-core
-description: Design a flexible core from an engine's existing features. Trigger this if the user says '/flexible-core'.
+description: Design a plugin platform architecture from an engine's existing features. Trigger this if the user says '/flexible-core'.
 metadata:
   disable-model-invocation: "true"
   opencode/autoinvoke: "false"
@@ -8,7 +8,7 @@ metadata:
 
 # Flexible core
 
-Run only when the user calls `/flexible-core`. Apply commonality and variability analysis to every shipped feature, design variation points at seams, and publish the design as a self-contained HTML report. Do not edit code before explicit approval. After approval, implement in a fresh worktree and prove the result empirically.
+Run only when the user calls `/flexible-core`. Design a plugin platform architecture from every shipped feature: apply commonality and variability analysis, define a stable core, plugin contracts, and extension points at seams, and publish the design as a self-contained HTML report. Do not edit code before explicit approval. After approval, implement in a fresh worktree and prove the result empirically.
 
 ## 1. Inventory every existing feature (read-only)
 
@@ -26,10 +26,11 @@ Rows are features. Columns are shared steps and varying steps: input, policy, fo
 - Record the binding time of each variation point.
 - Show the feature model and variation matrix in the report as evidence.
 
-## 3. Design variation points at seams
+## 3. Design the plugin platform
 
-- The core owns the shared flow and invariants.
-- Each varying column with two or more real values gets one variation point at a seam. Pick the smallest mechanism: parameter, lookup table, strategy or adapter, then registry.
+- The core owns the shared flow and invariants. Features become plugins or built-in variants that implement the same plugin contract.
+- Each varying column with two or more real values gets one extension point at a seam. Pick the smallest mechanism: parameter, lookup table, strategy or adapter, then registry.
+- Use a plugin registry only for an open-ended set. The registry resolves plugins by contract; built-ins go through the same path, with no special-case core branches.
 - Prefer data over subclasses. Keep one way to add a variant.
 - For every decision, record the question, options, criteria, and the winning option (design rationale).
 
@@ -42,7 +43,7 @@ The report includes:
 - Decision box: problem, recommended design, expected change amplification before and after, risks, open questions, base commit SHA.
 - Feature inventory and feature model with variation matrix.
 - Current and proposed engine diagrams using C4 levels.
-- Variation points: seam, variants, binding time, chosen mechanism.
+- Plugin platform: core responsibilities, plugin contract, extension points, registry, lifecycle, binding time.
 - Alternatives considered and design rationale.
 - Risks, sensitivity points, and trade-off points.
 - Characterization test plan per entry point.
@@ -62,14 +63,14 @@ The report includes:
 - Fetch and create a new worktree and branch from the approved commit. Never modify the user's checkout or dirty files.
 - Add characterization tests or golden master cases for each feature entry point first. Mask nondeterminism.
 - Keep two hats: behavior-preserving preparatory refactor in one commit, feature change in another.
-- Move one feature at a time through a seam. Use branch by abstraction, or strangler fig where a routing boundary exists. Use parallel change for a public API transition. Delete the old path.
+- Move one feature at a time onto the plugin contract through its extension point. Use branch by abstraction, or strangler fig where a routing boundary exists. Use parallel change for a public API transition. Delete the old path.
 - Commit atomic steps and run checks after each.
 - If the code disproves the report, stop and re-report instead of improvising.
 
 ## 7. Prove the flexibility empirically
 
 - Measure change amplification before and after: files, functions, and branches needed for a same-shaped feature. Cite commands and outputs.
-- Add one temporary feature through the variation point without editing the core. Run its check. Remove it.
+- Add one temporary plugin through the extension point without editing the core. Run its check. Remove it.
 - When practical, keep that check as an architecture fitness function.
 - Stop when every feature runs through the core, constraints hold, and a new same-shaped feature is one local edit.
 
@@ -78,4 +79,5 @@ The report includes:
 - Prove every claim empirically: run the check, cite the command and output. A design argument is not proof.
 - Delegate appropriate work to subagents when supported: read-only inventories per subsystem, report evidence gathering, independent verification. Keep one owner per shared file and for the report.
 - Support only axes found in existing features. Do not force unlike features into one core.
+- Do not build a plugin runtime or registry for a closed set of variants; a parameter, table, or strategy is enough.
 - If the core grows longer or harder to read than the code it replaces, stop and report it.

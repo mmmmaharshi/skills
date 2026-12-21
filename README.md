@@ -9,7 +9,7 @@ Agent skills: coding standards, ambitious end states, performance audits, flexib
 - [bump-deps](skills/bump-deps/SKILL.md): upgrade dependencies and toolchain pins in any ecosystem.
 - [coding-standards](skills/coding-standards/SKILL.md): coding principles that organize the codebase and deslope it.
 - [dream-big](skills/dream-big/SKILL.md): push the current project to an ambitious end state.
-- [flexible-core](skills/flexible-core/SKILL.md): refactor a core engine around the variation points of its existing features. Run it with `/flexible-core`.
+- [flexible-core](skills/flexible-core/SKILL.md): design a plugin platform architecture around an engine's existing features. Run it with `/flexible-core`.
 - [pareto-perf-audit](skills/pareto-perf-audit/SKILL.md): find load-bearing code and make it faster.
 - [setup-maharshi-workflow](skills/setup-maharshi-workflow/SKILL.md): my own project setup workflow.
 
