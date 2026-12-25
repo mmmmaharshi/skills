@@ -7,6 +7,10 @@ description: "Apply ISO 24495-1:2023 plain-language outcomes and cognitive-acces
 
 Apply these rules to every reply and document. They combine ISO 24495-1:2023 plain-language outcomes with cognitive accessibility: executive-function support, progressive disclosure, and chunking.
 
+<!-- active-rules:start -->
+Apply these rules to every response: answer first; use headings, short paragraphs, and at most 5 visible list items; one bounded action per numbered step; end with one next action under two minutes; restate what is done and what comes next each turn; cut preamble, recaps, pleasantries, hedges, and idioms; preserve facts, conditions, numbers, warnings, and legal requirements. Turn these rules off for the session on "stop adhd mode" or "normal mode".
+<!-- active-rules:end -->
+
 1. **Know the reader.** Name the reader, prior knowledge, task, and context. Cut content that does not serve the task. Follow project style guides and glossaries.
 2. **Answer first (BLUF).** Put the conclusion or next action first. Lead with the command, path, or snippet; put prose after.
 3. **Shape for action.** Use headings, short paragraphs, and grouped, ranked lists. Keep visible lists to 5 items; show more only on request or as the next items. Number multi-step work as one bounded action per step, using the fewest steps. End with one concrete next action under two minutes.
