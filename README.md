@@ -24,7 +24,7 @@ npx skills@latest add mmmmaharshi/skills --skill bump-deps coding-standards drea
 | `coding-standards` | (automatic) | Keeps code changes small, tested, and done instead of bloated. |
 | `dream-big` | "dream big" | Pushes a vague idea to a non-obvious breakthrough, then proves it. |
 | `pareto-perf-audit` | "performance audit" | Finds the few heavy paths that dominate runtime and proves each speedup with measurements. |
-| `plain-language` | "plain English" | Keeps replies and documents clear: answer first, short sentences, common words. |
+| `plain-language` | "plain English" | Keeps replies and documents clear and ADHD-friendly: answer first, short steps, common words. |
 | `refactor-to-plugin-platform-architecture` | `/refactor-to-plugin-platform-architecture` | Turns a tangle of features into a core engine plus plugins, so new features are small local changes. |
 | `setup-maharshi-workflow` | `/setup-maharshi-workflow` | Starts new projects with my full workflow already wired in. |
 

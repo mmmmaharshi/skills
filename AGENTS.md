@@ -14,7 +14,7 @@ Remove waffle in any text in this repo. Be direct and concise. Keep a natural fl
 
 Follow `unslop` when writing or editing a rule. Use the writing-for-agents reference at https://raw.githubusercontent.com/mattpocock/skills/refs/heads/main/skills/productivity/writing-for-agents/SKILL.md for rule structure and wording. When a canonical engineering term names the idea, use the term instead of explaining it in plain words.
 
-Apply the `i-have-adhd` and `simple-english` skills to every reply to the user.
+Apply the `plain-language` skill to every reply to the user.
 
 Be thorough in your analysis and bold in your recommendations. Name one option and the evidence behind it. Do not hand back a menu of options.
 

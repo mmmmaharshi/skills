@@ -51,12 +51,11 @@ Run `@domain-modeling` and follow it before Step 3.
 2. Confirm the skill appears in the available skills list.
 3. Update `AGENTS.md` to follow [coding-standards](.agents/skills/coding-standards/SKILL.md) on every code change.
 
-## 6. Install reply skills
+## 6. Install plain-language
 
-1. `npx skills@latest add https://github.com/ayghri/i-have-adhd --skill i-have-adhd --agent universal -y`
-2. `npx skills@latest add https://github.com/aminblg/simpleenglish --skill simple-english --agent universal -y`
-3. Confirm both skills appear in the available skills list.
-4. Update `AGENTS.md` to apply the `i-have-adhd` and `simple-english` skills to every reply.
+1. `npx skills@latest add mmmmaharshi/skills --skill plain-language --agent universal -y`
+2. Confirm the skill appears in the available skills list.
+3. Update `AGENTS.md` to apply the `plain-language` skill to every reply.
 
 ## 7. Install cyclomatic complexity
 
@@ -68,7 +67,7 @@ Run `@domain-modeling` and follow it before Step 3.
 
 1. `npx skills@latest list` lists every installed skill, including cyclomatic-complexity.
 2. `git twig --version` reports 0.6.0 or newer.
-3. `AGENTS.md` states each of these rules once, in the project's style: ast-grep, coding standards, reply skills, and cyclomatic-complexity.
+3. `AGENTS.md` states each of these rules once, in the project's style: ast-grep, coding standards, plain-language, and cyclomatic-complexity.
 
 ## Setup status
 
@@ -82,7 +81,7 @@ Set Done when the check passes.
 | Twig | Pending | `git twig --version` reports 0.6.0 or newer. |
 | ast-grep rule in `AGENTS.md` | Pending | The rule is stated once in the repo's style. |
 | Coding-standards rule in `AGENTS.md` | Pending | The rule is stated once in the repo's style. |
-| i-have-adhd and simple-english skills | Pending | Both skills are in the available skills list. |
-| Reply-skills rule in `AGENTS.md` | Pending | The rule is stated once in the repo's style. |
+| plain-language skill | Pending | The skill is in the available skills list. |
+| Plain-language rule in `AGENTS.md` | Pending | The rule is stated once in the repo's style. |
 | cyclomatic-complexity skill | Pending | The skill is in the available skills list. |
 | cyclomatic-complexity rule in `AGENTS.md` | Pending | The rule is stated once in the repo's style. |
