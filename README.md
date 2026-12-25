@@ -1,6 +1,6 @@
 # skills
 
-Six agent skills I use every day. They work in Claude Code, Codex, OpenCode,
+Seven agent skills I use every day. They work in Claude Code, Codex, OpenCode,
 and any agent that reads `.agents/skills/`. Some use GitHub CLI, worktrees, or
 subagents when available, and plain tools when not.
 
@@ -9,7 +9,7 @@ subagents when available, and plain tools when not.
 Run:
 
 ```sh
-npx skills@latest add mmmmaharshi/skills --skill bump-deps coding-standards dream-big pareto-perf-audit refactor-to-plugin-platform-architecture --agent universal -y
+npx skills@latest add mmmmaharshi/skills --skill bump-deps coding-standards dream-big pareto-perf-audit plain-language refactor-to-plugin-platform-architecture --agent universal -y
 ```
 
 - Pass `--skill <name>` to install one skill.
@@ -24,6 +24,7 @@ npx skills@latest add mmmmaharshi/skills --skill bump-deps coding-standards drea
 | `coding-standards` | (automatic) | Keeps code changes small, tested, and done instead of bloated. |
 | `dream-big` | "dream big" | Pushes a vague idea to a non-obvious breakthrough, then proves it. |
 | `pareto-perf-audit` | "performance audit" | Finds the few heavy paths that dominate runtime and proves each speedup with measurements. |
+| `plain-language` | "plain English" | Keeps replies and documents clear: answer first, short sentences, common words. |
 | `refactor-to-plugin-platform-architecture` | `/refactor-to-plugin-platform-architecture` | Turns a tangle of features into a core engine plus plugins, so new features are small local changes. |
 | `setup-maharshi-workflow` | `/setup-maharshi-workflow` | Starts new projects with my full workflow already wired in. |
 
