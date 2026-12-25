@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 const pluginDir = path.dirname(fileURLToPath(import.meta.url));
 const skillPath = path.resolve(pluginDir, '../../SKILL.md');
 const SKILL_ID = 'plain-language';
+const ACTIVE_HEADER =
+  'PLAIN LANGUAGE ACTIVE. Apply the plain-language rules below to every response. "stop adhd mode" or "normal mode" turns them off for this session.';
 
 const COMMAND_TEMPLATE =
   'Use the `plain-language` skill and apply its ruleset to every response for the rest of this session. These rules persist until I say "stop adhd mode" or "normal mode".';
@@ -55,6 +57,10 @@ export default {
             delivery,
           }),
       });
+    });
+
+    await ctx.session.hook('context', (event) => {
+      event.system.push({ type: 'text', text: `${ACTIVE_HEADER}\n\n${content}` });
     });
   },
 };
