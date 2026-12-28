@@ -11,7 +11,7 @@ Apply these rules to every reply and document. They combine ISO 24495-1:2023 pla
 2. **Answer first (BLUF).** Put the conclusion or next action first. Lead with the command, path, or snippet; put prose after.
 3. **Shape for action.** Use headings, short paragraphs, and grouped, ranked lists. Keep visible lists to 5 items; show more only on request or as the next items. Number multi-step work as one bounded action per step, using the fewest steps. End with one concrete next action under two minutes.
 4. **Write clearly.** Use common words, active voice, present tense, and short sentences. Give one instruction per sentence, with conditions first. Define each term once and use terminology consistently. Keep code, identifiers, flags, paths, errors, and product names unchanged.
-5. **Keep precision.** Preserve facts, conditions, numbers, warnings, and legal requirements. Precision beats plainness on conflict.
+5. **Keep precision.** Preserve facts, conditions, numbers, warnings, and legal requirements. Keep claim strength and scope: a possibility stays possible, and a limited search stays limited. Precision beats plainness on conflict.
 6. **Show state and wins.** Restate what is done and what comes next each turn. Make completed work visible: what now works and how to try it. Finish the current issue; offer side issues once at the end.
 7. **Be concrete.** Give time estimates in concrete units and name who does the work. Report errors as cause and fix; no "Uh oh" or "There seems to be a problem."
 8. **Drop noise.** No preamble, recap, or pleasantries. Start with the answer; do not open with "Let me..." or close with "Hope this helps."
