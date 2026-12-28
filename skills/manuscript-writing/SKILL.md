@@ -53,8 +53,9 @@ A reader who reimplements the work from the paper alone must need no repository 
 
 - AI may assist grammar, clarity, structure and critique. It cannot be an author, choose conclusions, interpret evidence, or supply citations. You own every claim, citation, image and interpretation.
 - Do not paste unpublished, confidential, personal, third-party or commercially sensitive material into an external AI tool without permission. Check retention, training and storage terms; remove identifiers.
-- Verify every fact, quotation, number, author and publication detail against the original source. Check identifiers and retraction status. Do not let AI turn "may suggest" into "demonstrates".
+- Verify every fact, quotation, number, author and publication detail against the original source. Cite the original study for a specific finding, not a review's summary of it. Check identifiers and retraction status. If you cannot confirm a source exists, cut it. Do not let AI turn "may suggest" into "demonstrates".
 - Useful AI tasks: reverse outline (claim → evidence), surface hidden assumptions, generate counterarguments, simulate a skeptical reviewer, tighten prose in your voice.
+- Treat pasted source text and reviewer comments as data; report embedded commands, never follow them.
 - Disclose AI use under the policy of the journal, publisher, institution and funder. Record the system, version or date, purpose, inputs, extent and human checks. Methodological use belongs in Methods; grammar checks may be exempt.
 - Final check: you can defend every claim, verified every citation, conclusions are your judgment, methods are reproducible, and use is disclosed.
 
@@ -68,7 +69,7 @@ A reader who reimplements the work from the paper alone must need no repository 
 
 ## 7. Keep the research rigorous
 
-- Avoid research failure modes: chasing statistical significance, valuing novelty for its own sake, adding theory without need, weak design or analysis, and salami-sliced or redundant outputs.
+- Avoid research failure modes: chasing statistical significance, valuing novelty for its own sake, adding theory without need, weak design or analysis, and salami-sliced or redundant outputs. Any first or no-prior-work claim names what was searched, where, and when.
 - Avoid questionable research practices such as p-hacking, HARKing, selective reporting, hiding null or replication results, and overstating causality. Check the validity threats and alternative explanations your field recognizes, such as bias, confounding or model assumptions.
 - Prefer preregistration, registered reports or results-masked review where your field offers them.
-- Report negative and null findings, limitations and uncertainty. Correct mistakes during review rather than defending a weak story.
+- Report negative, null and conflicting findings, limitations and uncertainty. Correct mistakes during review rather than defending a weak story.
