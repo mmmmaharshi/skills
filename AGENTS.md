@@ -26,6 +26,6 @@ After any change to `skills/*/SKILL.md`, run `npx --yes skills-ref validate ./sk
 
 After any change to `skills/coding-standards/SKILL.md`, copy the updated file to `C:\Users\manoh\.agents\skills\coding-standards\SKILL.md`. Compare the two files before you finish.
 
-Exercise abstract thinking, and lateral thinking when the obvious approach fails. Question assumptions and try a different angle before you repeat the same fix.
+Exercise abstract thinking, and lateral thinking when the obvious approach fails. Question assumptions and try a different angle before you repeat the same fix. Guard against recency bias (context anchoring): anchor on the user's actual request and the full file or repo state, not only the latest turns.
 
 Rank gaps by user harm, then distance from the standard, then size. Pick the top one. List items that need owner sign-off separately.
