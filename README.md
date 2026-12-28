@@ -23,7 +23,7 @@ npx skills@latest add mmmmaharshi/skills --skill bump-deps coding-standards drea
 | `bump-deps` | "upgrade deps" | Keeps dependencies and toolchain pins current without breaking the repo. |
 | `coding-standards` | (automatic) | Keeps code changes small, tested, and done instead of bloated. |
 | `dream-big` | "dream big" | Pushes a vague idea to a non-obvious breakthrough, then proves it. |
-| `manuscript-writing` | "write my paper" | Turns a research result into a clear, ethical, submission-ready journal article. |
+| `manuscript-writing` | "write my paper" | Turns a research result into a clear, ethical, submission-ready manuscript for any field or journal, with build details kept out of the prose. |
 | `pareto-perf-audit` | "performance audit" | Finds the few heavy paths that dominate runtime and proves each speedup with measurements. |
 | `plain-language` | "plain English" | Keeps replies and documents clear and ADHD-friendly: answer first, short steps, common words. |
 | `refactor-to-plugin-platform-architecture` | `/refactor-to-plugin-platform-architecture` | Turns a tangle of features into a core engine plus plugins, so new features are small local changes. |
