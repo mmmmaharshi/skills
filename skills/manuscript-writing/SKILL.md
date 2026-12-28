@@ -38,7 +38,18 @@ Write for a busy, distracted reader. Clear writing shows clear thinking and redu
 - Edit in cycles: draft fast without stopping; then edit, read, edit. Read as a smart non-expert. Ask a colleague outside your field to read for clarity. Use language editing if needed; journals rarely fix language for you.
 - Figures and tables must be self-explanatory with a full caption. Label axes and units, show uncertainty where applicable, and avoid clutter. Graphs suit trends; tables suit lists. Do not duplicate results across text, figures and tables. Cross-reference figures, equations and sections by number and name.
 
-## 4. Use AI responsibly
+## 4. Keep the paper independent of the build
+
+Write academic prose only. The paper describes the method, the guarantees, and the measured behavior. It never leaks the build:
+
+- No file paths or module paths, and no crate or directory names.
+- No commands, flags, or harness names.
+- No source-level identifiers: function, type, field, or test names.
+- No version numbers for your own tools. Standards and external products are named normally (for example RFC 9562, SQLite, PostgreSQL, Kani); citation URLs stay as they are.
+
+A reader who reimplements the work from the paper alone must need no repository knowledge. Keep commands, paths, file inventory, environment details, and the claim-to-artifact traceability matrix in the artifact appendix, artifact map, and archived files, not in prose.
+
+## 5. Use AI responsibly
 
 - AI may assist grammar, clarity, structure and critique. It cannot be an author, choose conclusions, interpret evidence, or supply citations. You own every claim, citation, image and interpretation.
 - Do not paste unpublished, confidential, personal, third-party or commercially sensitive material into an external AI tool without permission. Check retention, training and storage terms; remove identifiers.
@@ -47,7 +58,7 @@ Write for a busy, distracted reader. Clear writing shows clear thinking and redu
 - Disclose AI use under the policy of the journal, publisher, institution and funder. Record the system, version or date, purpose, inputs, extent and human checks. Methodological use belongs in Methods; grammar checks may be exempt.
 - Final check: you can defend every claim, verified every citation, conclusions are your judgment, methods are reproducible, and use is disclosed.
 
-## 5. Submit cleanly
+## 6. Submit cleanly
 
 - **Cover letter** (when the journal asks for one): briefly introduce the work, state the question and key finding, explain why it fits the journal's audience and scope, and note any essential exception or declaration. Address the editor by name. Keep it concise, factual and persuasive.
 - Before submitting, check: Does this advance the field? Does the journal's audience care? Does the structure follow the article type and the Guide for Authors? Do results justify conclusions? Are references verified and formatted? Are figures and tables clear? Is language checked?
@@ -55,7 +66,7 @@ Write for a busy, distracted reader. Clear writing shows clear thinking and redu
 - Use the authorship criteria of your field or journal. Typically these require substantial contribution, drafting or critical revision, final approval, and accountability. Confirm copyright and open-access terms.
 - Avoid plagiarism, fabricated or falsified data, duplicate publication, salami slicing and undisclosed conflicts. Cite data sources and get permission for third-party figures.
 
-## 6. Keep the research rigorous
+## 7. Keep the research rigorous
 
 - Avoid research failure modes: chasing statistical significance, valuing novelty for its own sake, adding theory without need, weak design or analysis, and salami-sliced or redundant outputs.
 - Avoid questionable research practices such as p-hacking, HARKing, selective reporting, hiding null or replication results, and overstating causality. Check the validity threats and alternative explanations your field recognizes, such as bias, confounding or model assumptions.
